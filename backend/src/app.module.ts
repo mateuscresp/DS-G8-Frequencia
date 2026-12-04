@@ -21,7 +21,7 @@ import { HealthModule } from './modules/health/health.module';
       load: [databaseConfig, swaggerConfig, keycloakConfig],
       validate: validateEnv,
     }),
-    ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: Number(process.env.THROTTLE_LIMIT || 300) }]),
     PrismaModule,
     AuthModule,
     HealthModule,

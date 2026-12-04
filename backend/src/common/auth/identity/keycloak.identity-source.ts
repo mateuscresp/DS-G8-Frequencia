@@ -60,7 +60,8 @@ export class KeycloakIdentitySource implements IdentitySource {
 
     const base = authServerUrl.replace(/\/+$/, '');
     this.issuer = `${base}/realms/${realm}`;
-    this.jwks = createRemoteJWKSet(new URL(`${this.issuer}/protocol/openid-connect/certs`), {
+    const jwksBase = (this.configService.get<string>('keycloak.jwksUrl') || this.issuer).replace(/\/+$/, '');
+    this.jwks = createRemoteJWKSet(new URL(`${jwksBase}/protocol/openid-connect/certs`), {
       // Revalida periodicamente o key set (rotação de chaves do Keycloak).
       cacheMaxAge: this.configService.get<number>('keycloak.jwksCacheMaxAge'),
       // Falha rápido se o endpoint JWKS não responder, em vez de travar a requisição.

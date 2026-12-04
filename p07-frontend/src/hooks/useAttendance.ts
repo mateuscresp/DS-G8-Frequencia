@@ -33,7 +33,7 @@ export function useAttendance() {
       } finally { fetching = false }
     }
     void refresh()
-    const timer = window.setInterval(() => void refresh(), 5000)
+    const timer = window.setInterval(() => void refresh(), 15000)
     return () => { mounted.current = false; controller.abort(); window.clearInterval(timer) }
   }, [session.subject, session.role])
 

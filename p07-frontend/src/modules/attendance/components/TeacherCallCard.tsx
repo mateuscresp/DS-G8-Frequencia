@@ -4,6 +4,7 @@ import type { Call, Class } from '../../../attendance'
 import { timeLeft } from '../../../attendance'
 import CardTitle from '../../../components/ui/CardTitle'
 import Feedback, { type Notice } from '../../../components/ui/Feedback'
+import CodeFrame from './CodeFrame'
 type Props = { classes: Class[]; classId?: string; group?: Class; minutes: string; setMinutes: (value: string) => void; active?: Call; now: number; busy: boolean; notice?: Notice; start: (event: FormEvent) => void; chooseClass: (id: string) => void; close: () => Promise<void>; setProjection: (open: boolean) => void }
 export default function TeacherCallCard({ classes, classId, group, minutes, setMinutes, active, now, busy, notice, start, chooseClass, close, setProjection }: Props) {
  const codeActive = !!active && active.expiresAt > now
@@ -19,7 +20,7 @@ export default function TeacherCallCard({ classes, classId, group, minutes, setM
                 <button className="primary" disabled={!!active || busy || !group}>Gerar código <ArrowRight size={17} /></button>
               </form>
               {active && <div className="token">
-                <div><small>{codeActive ? 'CÓDIGO DA TURMA' : 'CÓDIGO EXPIRADO'}</small><strong>{active.code}</strong></div>
+                <div><small>{codeActive ? 'CÓDIGO DA TURMA' : 'CÓDIGO EXPIRADO'}</small><CodeFrame call={active} now={now} /></div>
                 <div className="countdown"><Clock3 size={18} /> {timeLeft(active.expiresAt, now)}</div>
                 <button type="button" className="secondary" onClick={() => setProjection(true)} disabled={!codeActive}><Maximize2 size={16} /> Projetar</button>
                 <button type="button" className="danger" disabled={busy} onClick={() => void close()}>Encerrar chamada</button>
