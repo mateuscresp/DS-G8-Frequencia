@@ -2,6 +2,7 @@ import { registerAs } from '@nestjs/config';
 
 export default registerAs('keycloak', () => ({
   authServerUrl: process.env.KEYCLOAK_AUTH_SERVER_URL ?? '',
+  jwksUrl: process.env.KEYCLOAK_JWKS_URL ?? '',
   realm: process.env.KEYCLOAK_REALM ?? '',
   // clientId esperado na claim `azp`/`aud` do token (opcional, para validação de audiência)
   clientId: process.env.KEYCLOAK_CLIENT_ID ?? '',

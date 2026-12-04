@@ -35,15 +35,10 @@ WORKDIR /app
 
 COPY package*.json ./
 COPY prisma ./prisma
-# --ignore-scripts: o `prepare` chama o husky, que é devDependency e não
-# existe aqui (npm ci falharia com exit 127).
-RUN npm ci --omit=dev --ignore-scripts
-# Client já gerado no estágio de build (com --ignore-scripts, os
-# postinstall do Prisma não rodam aqui).
-COPY --from=build /app/node_modules/.prisma ./node_modules/.prisma
-
+# O CLI do Prisma é necessário para aplicar migrations antes de iniciar a API.
+COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 
 EXPOSE 3000
 
-CMD ["node", "dist/main"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && node dist/main"]
